@@ -15,7 +15,7 @@ GPIO12 = relay1   // Standard config, not used but left as is.
 
 SwitchMode1 = 4   // The switch will send a command when changing to ON. Nothing happens when changing to OFF
 SwitchMode2 = 0   // normal
-SwitchTopic2 = 0  // so can use switch event in rules
+SwitchTopic = 0  // so can use switch event in rules
 PulseTime2 = 20   // relay 2 pulses for 2 sec when turned on
 PowerOnState = 0  // make sure relays stay off on power up
 StateText3 = CYCLE // indicate switch1 changed
