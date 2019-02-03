@@ -10,15 +10,15 @@ Configure a Generic module with
 
 ```
 GPIO0  = switch1  // Input from RPI.
-GPIO2  = relay2   // Relay connected so that it is NC and supplying power to the RPI.
+GPIO2  = relay2   // Relay that it is NC and supplying power to the RPI.
 GPIO12 = relay1   // Standard config, not used but left as is.
 
-SwitchMode1 = 4   // The switch will send a command when changing to ON. Nothing happens when changing to OFF
+SwitchMode1 = 4   // The switch will send a command when changing to ON.
+                  // Nothing happens when changing to OFF
 SwitchMode2 = 0   // normal
-SwitchTopic = 0  // so can use switch event in rules
+SwitchTopic = 0   // so can use switch event in rules
 PulseTime2 = 20   // relay 2 pulses for 2 sec when turned on
 PowerOnState = 0  // make sure relays stay off on power up
-StateText3 = CYCLE // indicate switch1 changed
 MQTTTopic = WatchDog
 ```
 Rule1:
