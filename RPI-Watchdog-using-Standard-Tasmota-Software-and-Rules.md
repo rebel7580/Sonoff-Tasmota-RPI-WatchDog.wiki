@@ -19,8 +19,7 @@ SwitchMode1 = 4   // The switch will send a command when changing to ON.
 SwitchTopic = 0   // so can use switch event in rules
 PulseTime = 20    // relay 2 pulses for 2 sec when turned on
 PowerOnState = 0  // make sure relays stay off on power up
-StateText3 = CYCLE // indicate switch1 changed
-setoption4 on     // return %COMMAND% instead of RESULT
+SetOption4 on     // return %COMMAND% instead of RESULT
 MQTTTopic = WatchDog
 ```
 Rule1:
