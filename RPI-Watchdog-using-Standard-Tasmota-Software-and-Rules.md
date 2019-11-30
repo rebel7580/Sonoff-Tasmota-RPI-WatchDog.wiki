@@ -28,7 +28,7 @@ Rule1:
 on switch1#state do backlog ruletimer1 300; publish cmnd/WD/POWER WD endon
 on rules#timer=1 do power2 1 endon
 on power2#state=1 do event cycle endon
-on event#cycle do backlog var3 %var2%; var2 %var1%; var1 %timestamp%; power2 1; event wdstat endon
+on event#cycle do backlog var5 %var4%; var4 %var3%; var3 %var2%; var2 %var1%; var1 %timestamp%; event wdstat endon
 on event#wdstat do publish stat/WatchDog/POWER {"CYCLE":{"W1":"%var1%","W2":"%var2%","W3":"%var3%","W4":"%var4%","W5":"%var5%"}} endon
 ```
 Combined on one line:
