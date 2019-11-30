@@ -1,8 +1,8 @@
 
 Requirements for the RPI Watchdog:
-1) listens on GPIO0 for periodic pulses (HI->LO), about 4.5 minutes apart.
-2) send out a custom MQTT message at each input pulse.
-3) if the next pulse doesn't show up within 5 minutes, trip a relay on GPIO2 for 2 seconds and send a different MQTT message.
+1) Listens on GPIO0 for periodic pulses (HI->LO), about 4.5 minutes apart.
+2) Send out a custom MQTT message at each input pulse.
+3) If the next pulse doesn't show up within 5 minutes, trip a relay on GPIO2 for 2 seconds and send a different MQTT message.
 
 Here's how to do that just using the standard Tasmota software and Rules:
 
