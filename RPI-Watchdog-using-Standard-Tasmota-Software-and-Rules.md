@@ -6,6 +6,8 @@ Requirements for the RPI Watchdog:
 
 Here's how to do that just using the standard Tasmota software and Rules:
 
+Assume the hardware at [WatchDog Hardware](https://github.com/rebel7580/Sonoff-Tasmota-RPI-WatchDog/blob/master/ESP8266%20RPI%20Watchdog%20v2%20sch.pdf).
+
 Configure a Generic module with
 
 ```
