@@ -24,7 +24,7 @@ MQTTTopic = WatchDog
 ```
 Rule1:
 ```
-on switch1#state do backlog ruletimer1 300; publish cmnd/WD/POWER WD endon
+on switch1#state do backlog ruletimer1 300; publish cmnd/WDtest/POWER CYCLE endon
 on rules#timer=1 do power 1 endon
 on power#state=1 do event cycle endon
 on event#cycle do backlog var5 %var4%; var4 %var3%; var3 %var2%; var2 %var1%; var1 %timestamp%; event wdstat endon
