@@ -10,14 +10,12 @@ Configure a Generic module with
 
 ```
 GPIO0  = switch1  // Input from RPI.
-GPIO2  = relay2   // Relay that it is NC and supplying power to the RPI.
-GPIO12 = relay1   // Standard config, not used but left as is.
+GPIO2  = relay1i  // Relay that it is NC and supplying power to the RPI.
 
 SwitchMode1 = 4   // The switch will send a command when changing to ON.
                   // Nothing happens when changing to OFF
-SwitchMode2 = 0   // normal
 SwitchTopic = 0   // so can use switch event in rules
-PulseTime2 = 20   // relay 2 pulses for 2 sec when turned on
+PulseTime = 20    // relay 2 pulses for 2 sec when turned on
 PowerOnState = 0  // make sure relays stay off on power up
 StateText3 = CYCLE // indicate switch1 changed
 setoption4 on     // return %COMMAND% instead of RESULT
@@ -26,20 +24,19 @@ MQTTTopic = WatchDog
 Rule1:
 ```
 on switch1#state do backlog ruletimer1 300; publish cmnd/WD/POWER WD endon
-on rules#timer=1 do power2 1 endon
-on power2#state=1 do event cycle endon
+on rules#timer=1 do power 1 endon
+on power#state=1 do event cycle endon
 on event#cycle do backlog var5 %var4%; var4 %var3%; var3 %var2%; var2 %var1%; var1 %timestamp%; event wdstat endon
 on event#wdstat do publish stat/WatchDog/POWER {"CYCLE":{"W1":"%var1%","W2":"%var2%","W3":"%var3%","W4":"%var4%","W5":"%var5%"}} endon
 ```
 Combined on one line:
 ```
-on switch1#state do backlog ruletimer1 30; publish cmnd/WDtest/POWER CYCLE endon on rules#timer=1 do power2 1 endon on power2#state=1 do event cycle endon on event#cycle do backlog var5 %var4%; var4 %var3%; var3 %var2%; var2 %var1%; var1 %timestamp%; event wdstat endon on event#wdstat do publish stat/WatchDog/POWER {"CYCLE":{"W1":"%var1%","W2":"%var2%","W3":"%var3%","W4":"%var4%","W5":"%var5%"}} endon
-
+on switch1#state do backlog ruletimer1 10; publish cmnd/WDtest/POWER CYCLE endon on rules#timer=1 do power 1 endon on power1#state=1 do event cycle endon on event#cycle do backlog var5 %var4%; var4 %var3%; var3 %var2%; var2 %var1%; var1 %timestamp%; event wdstat endon on event#wdstat do publish stat/WatchDog/POWER {"CYCLE":{"W1":"%var1%","W2":"%var2%","W3":"%var3%","W4":"%var4%","W5":"%var5%"}} endon
 ```
 Explanation:
 - The first "on" detects the input pulse from the RPI and sets a ruletimer for 5 minutes, then sends an MQTT message to report the pulse. If another pulse comes in before the ruletimer expires, it gets reset to 5 minutes.
-- The second "on" responds to the ruletimer expiring (missed an input from the RPI) and turns on power2 (relay2, which momentarily (PulseTime2 = 20) cuts power to the RPI);
-- The third "on" detects the power2 on and sets an event "cycle". (Doing a "power2 on" via other means will force a reset cycle. Useful if the RPI is still sending watchdog pulses but otherwise needs a restart.)
+- The second "on" responds to the ruletimer expiring (missed an input from the RPI) and turns on power (relay, which momentarily (PulseTime = 20) cuts power to the RPI);
+- The third "on" detects the power on and sets an event "cycle". (Doing a "power on" via other means will force a reset cycle. Useful if the RPI is still sending watchdog pulses but otherwise needs a restart.)
 - The fourth "on" is the "cycle" event actions. Save the current timestamp, and shift the last two watchdog timeout timestamps in storage, pulse the relay for two seconds to power cycle the RPI, and then set event "wdstat".
 - The fifth "on" is the "wdstat" event action which publishes an MQTT message indicating a watchdog timeout, with the last four timeouts in the payload. (This event can be run by itself to report the current list of timeouts. I.e., "cmnd/WatchDog/EVENT wdstat".)
 
