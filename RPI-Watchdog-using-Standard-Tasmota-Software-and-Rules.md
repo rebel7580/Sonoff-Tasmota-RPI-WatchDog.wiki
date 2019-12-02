@@ -21,7 +21,7 @@ PulseTime = 20    // relay 2 pulses for 2 sec when turned on
 PowerOnState = 0  // make sure relays stay off on power up
 
 Optiona/Nice to have:
-SetOption4 on     // return %COMMAND% instead of RESULT
+SetOption4 = on   // return %COMMAND% instead of RESULT
 MQTTTopic = WatchDog
 ```
 Rule1:
